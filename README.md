@@ -9,6 +9,7 @@
 [![CI](https://github.com/ShifatSahariar/SpreadEx/actions/workflows/ci.yml/badge.svg)](https://github.com/ShifatSahariar/SpreadEx/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![ICST 2026](https://img.shields.io/badge/paper-ICST%202026-8A2BE2)](https://github.com/ShifatSahariar/Embedding-based-Diversity-Mapping)
+[![ICSE 2027](https://img.shields.io/badge/tool_demo-ICSE%202027-0A74DA)](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=FLsn0vUAAAAJ&citation_for_view=FLsn0vUAAAAJ:zYLM7Y9cAGgC)
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-local%20store-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
@@ -179,7 +180,20 @@ Expected (deterministic):
 
 ## 📄 Research
 
-The algorithms are those of the ICST 2026 paper *Embedding-based Diversity Mapping for Test Generator Selection and Input Prioritization in Grammar-based Testing*. Prioritization follows Algorithm 1 as published (tests derive expected orders from the paper by hand). The paper's replication code orders inputs differently in two places (exemplar choice, closest-first within clusters), and its results come from that code: `prioritization: {variant: replication}` reproduces it, and a CI gate checks that variant against the research code. The published variant does not reproduce the paper's results, and neither variant claims bit-identical reproduction of them. Every campaign records its ordering (`prioritization.json`); `spreadex replay <id> --execute` re-executes a campaign's recorded inputs in their recorded order, and `--regenerate` starts a new campaign instead.
+SpreadEx is published as a **tool demonstration** at the **49th IEEE/ACM International Conference on Software Engineering (ICSE 2027)** — Demonstrations Track:
+
+> **SpreadEx Workbench: Diversity-Guided Testing of Language Processors**
+> S.S. Bhuiyan, N. Humbatova, P. Tonella
+> *IEEE/ACM 49th International Conference on Software Engineering: Companion Proceedings (ICSE-Companion '27)*, 2027
+
+The underlying algorithms are those of the **19th IEEE International Conference on Software Testing, Verification and Validation (ICST 2026)** paper:
+
+> **Embedding-based Diversity Mapping for Test Generator Selection and Input Prioritization in Grammar-based Testing**
+> S.S. Bhuiyan, N. Humbatova, P. Tonella
+> *19th IEEE International Conference on Software Testing, Verification and Validation (ICST)*, 2026
+
+Prioritization follows Algorithm 1 as published (tests derive expected orders from the paper by hand). The paper's replication code orders inputs differently in two places (exemplar choice, closest-first within clusters), and its results come from that code: `prioritization: {variant: replication}` reproduces it, and a CI gate checks that variant against the research code. The published variant does not reproduce the paper's results, and neither variant claims bit-identical reproduction of them. Every campaign records its ordering (`prioritization.json`); `spreadex replay <id> --execute` re-executes a campaign's recorded inputs in their recorded order, and `--regenerate` starts a new campaign instead.
+
 Research code and replication package: **[Embedding-based-Diversity-Mapping](https://github.com/ShifatSahariar/Embedding-based-Diversity-Mapping)** · Artifact: [doi.org/10.5281/zenodo.20071065](https://doi.org/10.5281/zenodo.20071065)
 
 > Cluster Coverage and prioritization are heuristics for spending a budget well; they do not predict faults.
